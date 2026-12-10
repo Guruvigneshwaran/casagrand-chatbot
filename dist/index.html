@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Casagrand Home Assistant chatbot front-end demo">
+  <title>Casagrand Home Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="site-shell" aria-hidden="true">
+    <nav class="demo-nav">
+      <a class="wordmark" href="#" tabindex="-1" aria-label="Casagrand home">CASA<span>GRAND</span><small>BUILDING ASPIRATIONS</small></a>
+      <div class="nav-links"><span>Residential</span><span>Commercial</span><span>About us</span><span>Contact</span></div>
+      <span class="nav-cta">Enquire now</span>
+    </nav>
+    <section class="hero">
+      <div class="hero-image" role="img" aria-label="Modern luxury apartment building"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-copy">
+        <p class="eyebrow">Homes that move you</p>
+        <h1>Find a place<br>that feels like <em>you.</em></h1>
+        <p>Thoughtfully designed homes in the neighbourhoods you love.</p>
+        <span class="hero-button">Explore our projects</span>
+      </div>
+      <div class="search-strip"><span>Where do you want to live?</span><b>Chennai</b><span>Home type</span><b>3 BHK Apartment</b><i>Search projects</i></div>
+    </section>
+  </main>
+
+  <button class="chat-launcher" id="chatLauncher" aria-label="Open Casagrand home assistant" aria-expanded="true">
+    <span class="launcher-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5.7h14v9.7H9.1L5 19V5.7Z"/><path d="M8.2 9.2h7.6M8.2 12h5.3"/></svg></span>
+    <span class="launcher-copy"><b>Need help finding a home?</b><small>Chat with Casa</small></span>
+    <span class="online-dot"></span>
+  </button>
+
+  <section class="chat-widget" id="chatWidget" aria-label="Casagrand home assistant" aria-live="polite">
+    <header class="chat-header">
+      <div class="agent-mark" aria-hidden="true">C<span>✦</span></div>
+      <div class="agent-title"><h2>Casa</h2><p><span></span> Your home assistant</p></div>
+      <div class="header-actions">
+        <button class="icon-button" id="newChatBtn" title="Start a new chat" aria-label="Start a new chat">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <button class="icon-button" id="clearChatBtn" title="Clear this chat" aria-label="Clear this chat">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5"/></svg>
+        </button>
+        <button class="icon-button" id="expandBtn" title="Maximize chat" aria-label="Maximize chat">
+          <svg class="expand-svg" viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
+          <svg class="restore-svg" viewBox="0 0 24 24"><path d="M9 4H4v5M15 20h5v-5M4 15v5h5M20 9V4h-5"/></svg>
+        </button>
+        <button class="icon-button" id="minimizeBtn" title="Minimize chat" aria-label="Minimize chat">
+          <svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="session-strip">
+      <span id="sessionLabel">New conversation</span>
+      <span class="privacy-label"><svg viewBox="0 0 24 24"><path d="M7 10V8a5 5 0 0 1 10 0v2M6 10h12v10H6z"/></svg>Private</span>
+    </div>
+
+    <div class="chat-messages" id="chatMessages" role="log" aria-label="Chat messages"></div>
+
+    <div class="quick-actions" id="quickActions" aria-label="Suggested questions">
+      <button data-prompt="Find homes in Chennai">Find a home</button>
+      <button data-prompt="Compare project prices">Compare prices</button>
+      <button data-prompt="Show unit availability">View availability</button>
+    </div>
+
+    <form class="composer" id="chatForm">
+      <label class="sr-only" for="chatInput">Ask Casa about properties</label>
+      <textarea id="chatInput" rows="1" maxlength="500" placeholder="Ask about homes, prices or locations…"></textarea>
+      <button class="send-button" id="sendBtn" type="submit" aria-label="Send message" disabled>
+        <svg viewBox="0 0 24 24"><path d="m4 12 16-8-5 16-3-6-8-2Z"/><path d="m12 14 8-10"/></svg>
+      </button>
+      <p>Casa may make mistakes. Please verify project details.</p>
+    </form>
+    <div class="toast" id="toast" role="status"></div>
+  </section>
+
+  <dialog id="confirmDialog" class="confirm-dialog">
+    <div class="dialog-icon"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13"/></svg></div>
+    <h3>Clear this conversation?</h3>
+    <p>This removes all messages in your current chat.</p>
+    <div><button id="cancelClear" class="secondary-button">Keep chat</button><button id="confirmClear" class="danger-button">Clear chat</button></div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
