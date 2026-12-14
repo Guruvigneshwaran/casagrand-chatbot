@@ -1,0 +1,80 @@
+.toast {
+  position: absolute;
+  bottom: 84px;
+  left: 50%;
+  z-index: 12;
+  padding: 8px 12px;
+  color: #fff;
+  background: #282426;
+  border-radius: 9px;
+  font-size: 11px;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: rgba(38, 14, 20, 0.46);
+  backdrop-filter: blur(3px);
+}
+
+.confirm-dialog {
+  width: min(340px, calc(100vw - 40px));
+  padding: 24px;
+  color: var(--ink);
+  text-align: center;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 24px 80px rgba(31, 12, 17, 0.28);
+}
+
+.dialog-icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  margin: 0 auto 12px;
+  color: var(--wine);
+  background: var(--wine-soft);
+  border-radius: 13px;
+}
+
+.dialog-icon svg { width: 21px; }
+
+.confirm-dialog h3 {
+  margin: 0 0 7px;
+  font: 700 18px "Manrope", sans-serif;
+}
+
+.confirm-dialog p {
+  margin: 0 0 20px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.confirm-dialog > div:last-child {
+  display: flex;
+  gap: 8px;
+}
+
+.confirm-dialog button {
+  flex: 1;
+  padding: 10px;
+  color: #51494b;
+  background: #fff;
+  border: 1px solid #ddd2d4;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.confirm-dialog .danger-button {
+  color: #fff;
+  background: var(--wine);
+  border-color: var(--wine);
+}

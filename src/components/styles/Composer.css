@@ -1,0 +1,83 @@
+.quick-actions {
+  display: flex;
+  gap: 7px;
+  padding: 9px 12px;
+  overflow-x: auto;
+  background: #fff;
+  border-top: 1px solid #eee9ea;
+}
+
+.quick-actions button {
+  padding: 8px 10px;
+  color: var(--wine);
+  white-space: nowrap;
+  background: #fff;
+  border: 1px solid #dacdd0;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.quick-actions button:hover {
+  background: var(--wine-soft);
+  border-color: #c8aeb4;
+}
+
+.composer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 8px;
+  padding: 10px 12px 8px;
+  background: #fff;
+  border-top: 1px solid #f1edef;
+}
+
+.composer textarea {
+  width: 100%;
+  min-height: 44px;
+  max-height: 90px;
+  padding: 11px 12px;
+  resize: none;
+  color: #302a2c;
+  background: #faf9f9;
+  border: 1px solid #ddd4d6;
+  border-radius: 14px;
+  outline: 0;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.composer textarea:focus {
+  background: #fff;
+  border-color: #9e6570;
+  box-shadow: 0 0 0 3px rgba(101, 20, 35, 0.07);
+}
+
+.send-button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  color: #fff;
+  background: var(--wine);
+  border: 0;
+  border-radius: 13px;
+  cursor: pointer;
+}
+
+.send-button:disabled {
+  background: #d7cfd1;
+  cursor: default;
+}
+
+.send-button svg { width: 20px; }
+
+.composer > p {
+  grid-column: 1 / -1;
+  margin: -1px 0 0;
+  color: #aaa1a3;
+  text-align: center;
+  font-size: 9px;
+}

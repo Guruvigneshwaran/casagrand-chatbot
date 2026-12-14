@@ -1,0 +1,25 @@
+{
+  "priceComparison": [
+    { "project": "Flagship", "starting": 68, "typical": 86 },
+    { "project": "Suncity", "starting": 74, "typical": 96 },
+    { "project": "Elysium", "starting": 112, "typical": 136 }
+  ],
+  "availability": [
+    { "name": "2 BHK", "value": 29, "color": "#651423" },
+    { "name": "3 BHK", "value": 10, "color": "#d6a24a" },
+    { "name": "4 BHK", "value": 8, "color": "#ddd3d5" }
+  ],
+  "priceTrend": [
+    { "month": "Jan", "Flagship": 68, "Suncity": 74, "Elysium": 112 },
+    { "month": "Feb", "Flagship": 69, "Suncity": 75, "Elysium": 113 },
+    { "month": "Mar", "Flagship": 71, "Suncity": 77, "Elysium": 115 },
+    { "month": "Apr", "Flagship": 72, "Suncity": 79, "Elysium": 118 },
+    { "month": "May", "Flagship": 74, "Suncity": 81, "Elysium": 120 },
+    { "month": "Jun", "Flagship": 76, "Suncity": 84, "Elysium": 123 }
+  ],
+  "projects": [
+    { "name": "Casagrand Flagship", "location": "Pallikaranai", "type": "2 & 3 BHK", "price": "From ₹68 L*" },
+    { "name": "Casagrand Suncity", "location": "Kelambakkam", "type": "2, 3 & 4 BHK", "price": "From ₹74 L*" },
+    { "name": "Casagrand Elysium", "location": "Manapakkam", "type": "3 BHK", "price": "From ₹1.12 Cr*" }
+  ]
+}

@@ -1,0 +1,59 @@
+.chat-launcher {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 30;
+  display: flex;
+  min-width: 250px;
+  height: 58px;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 14px 8px 10px;
+  color: #fff;
+  text-align: left;
+  background: var(--wine);
+  border: 0;
+  border-radius: 16px;
+  box-shadow: 0 14px 38px rgba(71, 12, 23, 0.32);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chat-launcher:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 42px rgba(71, 12, 23, 0.4);
+}
+
+.launcher-icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+}
+
+.launcher-icon svg { width: 22px; }
+
+.launcher-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.launcher-copy b { font-size: 12px; }
+
+.launcher-copy small {
+  font-size: 11px;
+  opacity: 0.74;
+}
+
+.online-dot {
+  width: 8px;
+  height: 8px;
+  margin-left: auto;
+  background: #56d38c;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(86, 211, 140, 0.18);
+}
