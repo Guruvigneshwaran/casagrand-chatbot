@@ -87,6 +87,42 @@
   margin-left: auto;
 }
 
+.header-menu-wrap { position: relative; }
+
+.header-menu {
+  position: absolute;
+  top: 43px;
+  right: 0;
+  z-index: 12;
+  width: 168px;
+  padding: 6px;
+  color: #3c3436;
+  background: #fff;
+  border: 1px solid #e6dcde;
+  border-radius: 13px;
+  box-shadow: 0 14px 34px rgba(42, 15, 21, 0.2);
+}
+
+.header-menu button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 10px;
+  color: inherit;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.header-menu button:hover { background: #f6f1f2; }
+.header-menu button.menu-danger { color: #a12e42; }
+.header-menu svg { width: 16px; }
+
 .icon-button {
   display: grid;
   width: 37px;

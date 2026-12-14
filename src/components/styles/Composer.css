@@ -81,3 +81,13 @@
   text-align: center;
   font-size: 9px;
 }
+
+.composer > p.input-error {
+  color: #a12e42;
+  font-weight: 700;
+}
+
+.composer textarea[aria-invalid="true"] {
+  border-color: #bd5265;
+  box-shadow: 0 0 0 3px rgba(161, 46, 66, 0.08);
+}

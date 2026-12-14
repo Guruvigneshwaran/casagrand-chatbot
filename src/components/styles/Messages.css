@@ -55,6 +55,37 @@
 .message-bubble p { margin: 0; }
 .message-bubble p + p { margin-top: 7px; }
 
+.message-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.message-choices button {
+  padding: 7px 10px;
+  color: var(--wine);
+  background: #fff;
+  border: 1px solid #cdb9bd;
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.message-choices button:hover:not(:disabled),
+.message-choices button.selected {
+  color: #fff;
+  background: var(--wine);
+  border-color: var(--wine);
+}
+
+.message-choices button:disabled:not(.selected) {
+  opacity: 0.48;
+  cursor: default;
+}
+
 .message-bubble time {
   display: block;
   margin-top: 5px;

@@ -34,7 +34,7 @@
   .chat-launcher {
     right: 14px;
     bottom: 14px;
-    min-width: 240px;
+    min-width: 0;
   }
 
   .header-actions { gap: 0; }
