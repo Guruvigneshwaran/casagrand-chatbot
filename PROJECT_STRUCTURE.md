@@ -14,6 +14,12 @@ casagrand-chatbot/
 │   ├── index.html
 │   └── styles.css
 ├── node_modules/
+├── server/
+│   ├── data/
+│   │   └── demo-data.json
+│   ├── app.js
+│   ├── dev.js
+│   └── index.js
 ├── src/
 │   ├── components/
 │   │   └── styles/
@@ -26,8 +32,6 @@ casagrand-chatbot/
 │   │       ├── Launcher.css
 │   │       ├── Messages.css
 │   │       └── Responsive.css
-│   ├── data/
-│   │   └── demo-data.json
 │   ├── App.jsx
 │   ├── main.jsx
 │   └── styles.css
@@ -124,7 +128,7 @@ Visible elements include:
 - Six-month price movement visualization
 - Chart headings, legends, hover tooltips, and help text
 
-The visualization behavior and datasets are defined in `App.jsx` and `demo-data.json`. This CSS file controls their surrounding layout and visual appearance.
+The visualization behavior is defined in `App.jsx`, and its datasets come from `server/data/demo-data.json` through the backend API. This CSS file controls their surrounding layout and visual appearance.
 
 ### `Composer.css`
 
@@ -199,16 +203,20 @@ This contains the main chatbot interface and behavior, including:
 
 Although CSS is divided by component, the current React interface is still primarily organized in this one file.
 
-### `src/data/demo-data.json`
+### `server/data/demo-data.json`
 
-Contains the demonstration data used by the app:
+Contains the demonstration project and trend data returned by the backend API.
 
 - Project details
 - Starting-price comparison values
 - Available home counts
 - Monthly price movement values
 
-Update this file when you want to change the sample properties or visualization values without changing the React component code.
+Update this file when you want to change the sample properties or visualization values without changing the React component code. `server/app.js` exposes it at `/api/demo-data`.
+
+### `server/app.js`, `server/index.js`, and `server/dev.js`
+
+`app.js` defines the mock-data API and serves the production frontend. `index.js` starts the production server, while `dev.js` starts the API and Vite together for local development.
 
 ## Vite and npm files
 
@@ -339,7 +347,8 @@ Use this guide when making changes:
 | Goal | File or folder |
 | --- | --- |
 | Change chatbot behavior or text | `src/App.jsx` |
-| Change demo project or price data | `src/data/demo-data.json` |
+| Change demo project or price data | `server/data/demo-data.json` |
+| Change API or production server behavior | `server/app.js` |
 | Change component appearance | `src/components/styles/` |
 | Change stylesheet import order | `src/styles.css` |
 | Change npm commands or dependencies | `package.json` |

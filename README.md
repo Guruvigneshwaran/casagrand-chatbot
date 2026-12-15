@@ -1,6 +1,6 @@
 # Casagrand Home Assistant
 
-A React chatbot interface built with Vite and Recharts. It includes persistent chat history, multiple chat sessions, responsive layouts, property cards, and interactive price and availability charts.
+A full-stack home-assistant demo built with React, Vite, Recharts, and a small Node.js API. Project cards and charts are loaded from backend mock data.
 
 For a detailed explanation of every source file and component stylesheet, see [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md).
 
@@ -18,7 +18,7 @@ node --version
 npm --version
 ```
 
-## Start the React app
+## Start the app
 
 Open a terminal in the `casagrand-chatbot` directory, then install the dependencies:
 
@@ -26,7 +26,7 @@ Open a terminal in the `casagrand-chatbot` directory, then install the dependenc
 npm install
 ```
 
-Start the development server:
+Start the frontend and backend development servers together:
 
 ```powershell
 npm run dev
@@ -40,6 +40,8 @@ http://localhost:5173/
 
 Open that address in a browser. The development server automatically refreshes the page when source files change.
 
+The mock API runs at `http://localhost:3001/api/demo-data`. Edit its data in `server/data/demo-data.json`.
+
 ## Create a production build
 
 Run:
@@ -52,16 +54,16 @@ The optimized website will be generated in the `dist` directory. The existing ho
 
 ## Preview the production build
 
-After building, run:
+After building, run the Node server:
 
 ```powershell
-npm run preview
+npm start
 ```
 
 Open the local URL printed by Vite, usually:
 
 ```text
-http://localhost:4173/
+http://localhost:3001/
 ```
 
 ## Available commands
@@ -69,9 +71,11 @@ http://localhost:4173/
 | Command | Purpose |
 | --- | --- |
 | `npm install` | Install project dependencies |
-| `npm run dev` | Start the React development server |
+| `npm run dev` | Start the React app and mock API |
+| `npm run dev:frontend` | Start only Vite (expects the API on port 3001) |
+| `npm run server` | Start the API and serve an existing build |
 | `npm run build` | Generate the production files in `dist` |
-| `npm run preview` | Preview the production build locally |
+| `npm start` | Serve the API and production build on port 3001 |
 
 ## Project structure
 

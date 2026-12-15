@@ -14,7 +14,6 @@ import {
   XAxis,
   YAxis
 } from 'recharts';
-import demoData from './data/demo-data.json';
 
 const STORAGE_KEY = 'casagrand-casa-chat-v2';
 const LEGACY_KEY = 'casagrand-casa-chat-v1';
@@ -25,34 +24,7 @@ const QUICK_ACTIONS = [
   { id: 'trends', label: 'Market trends' }
 ];
 
-const CITY_OPTIONS = ['Chennai', 'Bengaluru', 'Coimbatore', 'Hyderabad'];
-const HOME_OPTIONS = ['2 BHK', '3 BHK', '4 BHK', 'Villa'];
-const PROPERTY_OPTIONS = ['Apartments', 'Flats', 'Villas'];
-
-const PROJECTS_BY_CITY = {
-  Chennai: [
-    { name: 'Casagrand Flagship', location: 'Pallikaranai', types: ['2 BHK', '3 BHK'], price: 68 },
-    { name: 'Casagrand Suncity', location: 'Kelambakkam', types: ['2 BHK', '3 BHK', '4 BHK', 'Villa'], price: 74 },
-    { name: 'Casagrand Elysium', location: 'Manapakkam', types: ['3 BHK'], price: 112 }
-  ],
-  Bengaluru: [
-    { name: 'Casagrand Hazen', location: 'Bannerghatta Road', types: ['2 BHK', '3 BHK'], price: 82 },
-    { name: 'Casagrand Zaiden', location: 'Talaghattapura', types: ['2 BHK', '3 BHK'], price: 76 },
-    { name: 'Casagrand Aquene', location: 'Kengeri', types: ['3 BHK', '4 BHK', 'Villa'], price: 104 }
-  ],
-  Coimbatore: [
-    { name: 'Casagrand Alpine', location: 'Saravanampatti', types: ['2 BHK', '3 BHK'], price: 52 },
-    { name: 'Casagrand Cosmos', location: 'Vadavalli', types: ['3 BHK', 'Villa'], price: 71 },
-    { name: 'Casagrand Jubilant', location: 'Kalapatti', types: ['2 BHK', 'Villa'], price: 64 }
-  ],
-  Hyderabad: [
-    { name: 'Casagrand Evon', location: 'Kompally', types: ['2 BHK', '3 BHK'], price: 72 },
-    { name: 'Casagrand Olympus', location: 'Miyapur', types: ['3 BHK', '4 BHK'], price: 91 },
-    { name: 'Casagrand Aria', location: 'Tellapur', types: ['3 BHK', 'Villa'], price: 118 }
-  ]
-};
-
-const { priceTrend } = demoData;
+const EMPTY_OPTIONS = { cities: [], homeTypes: [], propertyTypes: [] };
 
 function messageId() {
   return `message-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
@@ -62,11 +34,12 @@ function formatPrice(value) {
   return value >= 100 ? `₹${(value / 100).toFixed(2).replace(/\.00$/, '')} Cr*` : `₹${value} L*`;
 }
 
-function projectsFor(city) {
-  return PROJECTS_BY_CITY[city] || [];
+function projectsFor(city, projectsByCity = {}) {
+  return projectsByCity[city] || [];
 }
 
 function matchesSpecification(project, specification) {
+  if (specification === 'All properties') return true;
   if (specification === 'Villas') return project.types.includes('Villa');
   if (specification === 'Apartments' || specification === 'Flats') return project.types.some(type => type.endsWith('BHK'));
   return project.types.includes(specification);
@@ -153,7 +126,7 @@ function responseKind(text) {
   return 'fallback';
 }
 
-function selectionsFromText(text) {
+function selectionsFromText(text, options = EMPTY_OPTIONS) {
   const query = text.toLocaleLowerCase('en-IN');
   const cityAliases = {
     chennai: 'Chennai',
@@ -168,8 +141,8 @@ function selectionsFromText(text) {
     hyd: 'Hyderabad'
   };
   const cityKey = Object.keys(cityAliases).find(city => new RegExp(`\\b${city}\\b`).test(query));
-  const homeType = HOME_OPTIONS.find(type => query.includes(type.toLowerCase()));
-  const propertyType = PROPERTY_OPTIONS.find(type => query.includes(type.toLowerCase()) || query.includes(type.toLowerCase().replace(/s$/, '')));
+  const homeType = options.homeTypes.find(type => query.includes(type.toLowerCase()));
+  const propertyType = options.propertyTypes.find(type => query.includes(type.toLowerCase()) || query.includes(type.toLowerCase().replace(/s$/, '')));
 
   return {
     ...(cityKey ? { city: cityAliases[cityKey] } : {}),
@@ -182,16 +155,17 @@ function customerFacingText(text = '') {
   return text;
 }
 
-function PriceComparison({ city = 'Chennai', homeType = '3 BHK' }) {
-  const matchingProjects = projectsFor(city).filter(project => matchesSpecification(project, homeType));
+function PriceComparison({ city = 'Chennai', homeType = '3 BHK', projectsByCity }) {
+  const showingAll = homeType === 'All properties';
+  const matchingProjects = projectsFor(city, projectsByCity).filter(project => matchesSpecification(project, homeType));
   const chartData = matchingProjects.map(project => ({
     project: project.name.replace('Casagrand ', ''),
     starting: project.price,
-    selected: project.price + (homeType === 'Villas' || homeType === 'Villa' ? 28 : homeType === '3 BHK' ? 16 : 7)
+    selected: project.price + (homeType === 'Villas' || homeType === 'Villa' ? 28 : homeType === '3 BHK' ? 16 : showingAll ? 12 : 7)
   }));
   return (
     <div className="chart-card">
-      <div className="chart-heading"><b>{homeType} prices in {city}</b><small>₹ lakh · indicative</small></div>
+      <div className="chart-heading"><b>{showingAll ? 'Property' : homeType} prices in {city}</b><small>₹ lakh · indicative</small></div>
       <ResponsiveContainer width="100%" height={190}>
         <BarChart data={chartData} margin={{ top: 8, right: 4, left: -22, bottom: 0 }}>
           <CartesianGrid stroke="#f0e9ea" vertical={false} />
@@ -200,16 +174,16 @@ function PriceComparison({ city = 'Chennai', homeType = '3 BHK' }) {
           <Tooltip formatter={value => [`₹${value} L`, '']} cursor={{ fill: '#f8f3f4' }} />
           <Legend wrapperStyle={{ fontSize: 9 }} />
           <Bar dataKey="starting" name="Starting price" fill="#651423" radius={[4, 4, 0, 0]} />
-          <Bar dataKey="selected" name={`Typical ${homeType}`} fill="#d6a24a" radius={[4, 4, 0, 0]} />
+          <Bar dataKey="selected" name={showingAll ? 'Typical price' : `Typical ${homeType}`} fill="#d6a24a" radius={[4, 4, 0, 0]} />
         </BarChart>
       </ResponsiveContainer>
     </div>
   );
 }
 
-function AvailabilityChart({ city = 'Chennai', homeType = '3 BHK' }) {
-  const cityOffset = Math.max(0, Object.keys(PROJECTS_BY_CITY).indexOf(city));
-  const typeOffset = Math.max(0, [...HOME_OPTIONS, ...PROPERTY_OPTIONS].indexOf(homeType));
+function AvailabilityChart({ city = 'Chennai', homeType = '3 BHK', projectsByCity, options }) {
+  const cityOffset = Math.max(0, Object.keys(projectsByCity).indexOf(city));
+  const typeOffset = Math.max(0, [...options.homeTypes, ...options.propertyTypes].indexOf(homeType));
   const availabilityData = [
     { name: 'Available', value: 18 + cityOffset * 3 + typeOffset, color: '#651423' },
     { name: 'Reserved', value: 6 + typeOffset * 2, color: '#d6a24a' },
@@ -232,16 +206,17 @@ function AvailabilityChart({ city = 'Chennai', homeType = '3 BHK' }) {
       <div className="availability-list">
         {availabilityData.map(item => <div key={item.name}><span><i style={{ background: item.color }} />{item.name}</span><b>{item.value}</b></div>)}
       </div>
-      <p className="chart-help">{homeType} inventory in {city}</p>
+      <p className="chart-help">{homeType === 'All properties' ? 'All property' : homeType} inventory in {city}</p>
     </div>
   );
 }
 
-function PriceTrendChart({ city = 'Chennai', propertyType = 'Apartments' }) {
-  const cityProjects = projectsFor(city);
+function PriceTrendChart({ city = 'Chennai', propertyType = 'Apartments', projectsByCity, priceTrend, expanded }) {
+  const cityProjects = projectsFor(city, projectsByCity);
   const series = cityProjects.map(project => project.name.replace('Casagrand ', ''));
   const typeAdjustment = propertyType === 'Villas' ? 22 : propertyType === 'Plots' ? -12 : 0;
-  const chartData = priceTrend.map((month, monthIndex) => {
+  const visiblePriceTrend = expanded ? priceTrend : priceTrend.slice(0, 6);
+  const chartData = visiblePriceTrend.map((month, monthIndex) => {
     const point = { month: month.month };
     cityProjects.forEach((project, projectIndex) => {
       point[series[projectIndex]] = project.price + typeAdjustment + monthIndex * (projectIndex + 1);
@@ -251,7 +226,7 @@ function PriceTrendChart({ city = 'Chennai', propertyType = 'Apartments' }) {
   const colors = ['#651423', '#d6a24a', '#8d6570'];
   return (
     <div className="chart-card trend-chart">
-      <div className="chart-heading"><b>{propertyType} in {city}</b><small>₹ lakh · demo data</small></div>
+      <div className="chart-heading"><b>{propertyType === 'All properties' ? 'All properties' : propertyType} in {city}</b><small>₹ lakh · demo data</small></div>
       <ResponsiveContainer width="100%" height={220}>
         <LineChart data={chartData} margin={{ top: 12, right: 8, left: -20, bottom: 0 }}>
           <CartesianGrid stroke="#f0e9ea" strokeDasharray="4 4" vertical={false} />
@@ -271,18 +246,22 @@ function PriceTrendChart({ city = 'Chennai', propertyType = 'Apartments' }) {
   );
 }
 
-function BotContent({ message, onChoice }) {
+function BotContent({ message, onChoice, demoData, expanded }) {
   const city = message.selections?.city || 'Chennai';
   const specification = message.selections?.specification || '3 BHK';
+  const showingAll = specification === 'All properties';
+  const resultLabel = showingAll ? `properties in ${city}` : `${specification} homes in ${city}`;
+  const projectsByCity = demoData?.projectsByCity || {};
+  const options = demoData?.options || EMPTY_OPTIONS;
   if (message.html) return <div dangerouslySetInnerHTML={{ __html: message.html }} />;
   if (message.kind === 'choice') return <><p>{message.question}</p><div className="message-choices">{message.options.map(option => <button key={option} disabled={Boolean(message.selected)} className={message.selected === option ? 'selected' : ''} onClick={() => onChoice(message, option)}>{option}</button>)}</div></>;
   if (message.kind === 'welcome') return <><p>Hi! I’m <strong>Casa</strong>, your home-finding assistant.</p><p>I can help you explore projects, compare prices and preview availability. What kind of home are you looking for?</p></>;
-  if (message.kind === 'prices') return <><p>Here is the comparison you requested for <strong>{specification} homes in {city}</strong>:</p><PriceComparison city={city} homeType={specification} /><p>These are demo values. Live prices may vary.</p></>;
-  if (message.kind === 'availability') return <><p>Here is the availability for <strong>{specification} homes in {city}</strong>:</p><AvailabilityChart city={city} homeType={specification} /><p>Inventory is indicative and may change.</p></>;
-  if (message.kind === 'trends') return <><p>Here are the market trends for <strong>{specification.toLowerCase()} in {city}</strong>:</p><PriceTrendChart city={city} propertyType={specification} /><p>Move your cursor over any month to explore the prices.</p></>;
+  if (message.kind === 'prices') return <><p>Here is the comparison you requested for <strong>{resultLabel}</strong>:</p><PriceComparison city={city} homeType={specification} projectsByCity={projectsByCity} /><p>These are demo values. Live prices may vary.</p></>;
+  if (message.kind === 'availability') return <><p>Here is the availability for <strong>{resultLabel}</strong>:</p><AvailabilityChart city={city} homeType={specification} projectsByCity={projectsByCity} options={options} /><p>Inventory is indicative and may change.</p></>;
+  if (message.kind === 'trends') return <><p>Here are the market trends for <strong>{showingAll ? `all properties in ${city}` : `${specification.toLowerCase()} in ${city}`}</strong>:</p><PriceTrendChart city={city} propertyType={specification} projectsByCity={projectsByCity} priceTrend={demoData?.priceTrend || []} expanded={expanded} /><p>Move your cursor over any month to explore the prices.</p></>;
   if (message.kind === 'projects') {
-    const matchingProjects = projectsFor(city).filter(project => matchesSpecification(project, specification));
-    return <><p>Here are homes matching your <strong>{specification} search in {city}</strong>:</p>{matchingProjects.length ? <div className="project-grid">{matchingProjects.map(project => <div className="project-card" key={project.name}><div><b>{project.name}</b><small>{project.location}</small></div><span>{project.types.join(' & ')}</span><em>From {formatPrice(project.price)}</em></div>)}</div> : <p>No demo projects match that selection yet. Try another home type.</p>}</>;
+    const matchingProjects = projectsFor(city, projectsByCity).filter(project => matchesSpecification(project, specification));
+    return <><p>{showingAll ? <>Here are all available <strong>apartments, flats and villas in {city}</strong>:</> : <>Here are homes matching your <strong>{specification} search in {city}</strong>:</>}</p>{matchingProjects.length ? <div className="project-grid">{matchingProjects.map(project => <div className="project-card" key={project.name}><div><b>{project.name}</b><small>{project.location}</small></div><span>{project.types.join(' & ')}</span><em>From {formatPrice(project.price)}</em></div>)}</div> : <p>No demo projects match that selection yet. Try another home type.</p>}</>;
   }
   if (message.kind === 'input-error') return <><p><strong>I couldn’t understand that message.</strong></p><p>{message.error}</p><p>You can also use one of the options below.</p></>;
   if (message.kind === 'visit') return <><p>I can help prepare a site-visit request.</p><p>Which project and day work best for you?</p></>;
@@ -290,12 +269,12 @@ function BotContent({ message, onChoice }) {
   return <><p><strong>I couldn’t match that request.</strong></p><p>Please check the spelling, or tell me your preferred <strong>city</strong>, <strong>budget</strong> and <strong>home type</strong>.</p><p>You can also use one of the options below.</p></>;
 }
 
-function Message({ message, onChoice }) {
+function Message({ message, onChoice, demoData, expanded }) {
   return (
     <div className={`message-row ${message.role}`}>
       {message.role === 'bot' && <div className="message-avatar">C</div>}
       <div className="message-bubble">
-        {message.role === 'user' ? <p>{customerFacingText(message.text)}</p> : <BotContent message={message} onChoice={onChoice} />}
+        {message.role === 'user' ? <p>{customerFacingText(message.text)}</p> : <BotContent message={message} onChoice={onChoice} demoData={demoData} expanded={expanded} />}
         <time>{message.time}</time>
       </div>
     </div>
@@ -316,6 +295,9 @@ function sessionDate(session) {
 
 export default function App() {
   const [store, setStore] = useState(loadStore);
+  const [demoData, setDemoData] = useState(null);
+  const [dataError, setDataError] = useState('');
+  const [dataReload, setDataReload] = useState(0);
   const [input, setInput] = useState('');
   const [open, setOpen] = useState(true);
   const [expanded, setExpanded] = useState(false);
@@ -328,6 +310,24 @@ export default function App() {
   const messagesEnd = useRef(null);
   const timer = useRef(null);
   const active = useMemo(() => store.sessions.find(item => item.id === store.activeId) || store.sessions[0], [store]);
+  const options = demoData?.options || EMPTY_OPTIONS;
+
+  useEffect(() => {
+    const controller = new AbortController();
+    setDataError('');
+
+    fetch('/api/demo-data', { signal: controller.signal })
+      .then(response => {
+        if (!response.ok) throw new Error(`Request failed with status ${response.status}`);
+        return response.json();
+      })
+      .then(data => setDemoData(data))
+      .catch(error => {
+        if (error.name !== 'AbortError') setDataError('Property data could not be loaded.');
+      });
+
+    return () => controller.abort();
+  }, [dataReload]);
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
@@ -375,7 +375,7 @@ export default function App() {
     setTyping(true);
     clearTimeout(timer.current);
     timer.current = window.setTimeout(() => {
-      updateActive(session => ({ ...session, messages: [...session.messages, { id: messageId(), role: 'bot', kind: responseKind(value), selections: selectionsFromText(value), time: now() }] }));
+      updateActive(session => ({ ...session, messages: [...session.messages, { id: messageId(), role: 'bot', kind: responseKind(value), selections: selectionsFromText(value, options), time: now() }] }));
       setTyping(false);
     }, 650 + Math.min(value.length * 10, 650));
   };
@@ -397,7 +397,7 @@ export default function App() {
           flow,
           step: 'city',
           question: `Which city would you like to ${flow === 'find' ? 'search in' : 'explore'}?`,
-          options: CITY_OPTIONS,
+          options: options.cities,
           selections: {},
           time: now()
         }
@@ -408,20 +408,15 @@ export default function App() {
   const chooseOption = (sourceMessage, option) => {
     const selections = { ...sourceMessage.selections };
     let nextMessage;
+    const resultKinds = { find: 'projects', compare: 'prices', availability: 'availability', trends: 'trends' };
 
     if (sourceMessage.step === 'city') {
       selections.city = option;
-      nextMessage = {
-        kind: 'choice',
-        flow: sourceMessage.flow,
-        step: 'specification',
-        question: `Which property type do you want in ${option}?`,
-        options: PROPERTY_OPTIONS,
-        selections
-      };
+      selections.specification = 'All properties';
+      nextMessage = { kind: resultKinds[sourceMessage.flow], flow: sourceMessage.flow, step: 'result', selections };
     } else {
+      // Keeps property-type choices from previously saved conversations working.
       selections.specification = option;
-      const resultKinds = { find: 'projects', compare: 'prices', availability: 'availability', trends: 'trends' };
       nextMessage = { kind: resultKinds[sourceMessage.flow], flow: sourceMessage.flow, step: 'result', selections };
     }
 
@@ -480,20 +475,26 @@ export default function App() {
           </div>
         </header>
 
-        <div className="session-strip"><span>Session {active.id}</span><span className="privacy-label"><Icon name="lock" />Private</span></div>
+        <div className="session-strip">
+          <span>Session {active.id}</span>
+          {dataError
+            ? <button className="data-status error" onClick={() => setDataReload(value => value + 1)}>Retry data</button>
+            : <span className="data-status">{demoData ? 'Data connected' : 'Loading data…'}</span>}
+          <span className="privacy-label"><Icon name="lock" />Private</span>
+        </div>
 
         <div className="chat-messages" role="log">
-          {active.messages.map((message, index) => <Message key={message.id || `${message.time}-${index}`} message={message} onChoice={chooseOption} />)}
+          {active.messages.map((message, index) => <Message key={message.id || `${message.time}-${index}`} message={message} onChoice={chooseOption} demoData={demoData} expanded={expanded} />)}
           {typing && <div className="message-row bot"><div className="message-avatar">C</div><div className="message-bubble"><div className="typing"><i /><i /><i /></div></div></div>}
           <div ref={messagesEnd} />
         </div>
 
-        <div className="quick-actions">{QUICK_ACTIONS.map(action => <button key={action.id} onClick={() => startGuidedFlow(action.id)}>{action.label}</button>)}</div>
+        <div className="quick-actions">{QUICK_ACTIONS.map(action => <button key={action.id} disabled={!demoData} onClick={() => startGuidedFlow(action.id)}>{action.label}</button>)}</div>
 
         <form className="composer" onSubmit={event => { event.preventDefault(); send(input); }}>
-          <textarea rows="1" maxLength="300" value={input} onChange={event => { const cleaned = sanitizeInput(event.target.value); setInput(cleaned); setInputError(cleaned !== event.target.value ? 'Emojis and unsupported special characters are not allowed.' : ''); }} onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); send(input); } }} placeholder="Ask about homes, prices or locations…" aria-invalid={Boolean(inputError)} aria-describedby="composer-help" />
-          <button className="send-button" type="submit" disabled={!input.trim()} aria-label="Send message"><Icon name="send" /></button>
-          <p id="composer-help" className={inputError ? 'input-error' : ''}>{inputError || 'Casa may make mistakes. Please verify project details.'}</p>
+          <textarea rows="1" maxLength="300" value={input} disabled={!demoData} onChange={event => { const cleaned = sanitizeInput(event.target.value); setInput(cleaned); setInputError(cleaned !== event.target.value ? 'Emojis and unsupported special characters are not allowed.' : ''); }} onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); send(input); } }} placeholder={dataError ? 'Reconnect to load property data' : 'Ask about homes, prices or locations…'} aria-invalid={Boolean(inputError)} aria-describedby="composer-help" />
+          <button className="send-button" type="submit" disabled={!demoData || !input.trim()} aria-label="Send message"><Icon name="send" /></button>
+          <p id="composer-help" className={inputError || dataError ? 'input-error' : ''}>{inputError || dataError || 'Casa may make mistakes. Please verify project details.'}</p>
         </form>
 
         <aside className={`history-panel ${historyOpen ? 'visible' : ''}`} aria-hidden={!historyOpen}>

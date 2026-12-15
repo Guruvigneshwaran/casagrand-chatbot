@@ -161,3 +161,17 @@
 }
 
 .privacy-label svg { width: 12px; }
+
+.data-status {
+  color: #52725c;
+  font: inherit;
+}
+
+button.data-status {
+  padding: 2px 7px;
+  color: #a12e42;
+  background: #fff4f5;
+  border: 1px solid #e5c4ca;
+  border-radius: 999px;
+  cursor: pointer;
+}

@@ -1,0 +1,43 @@
+{
+  "options": {
+    "cities": ["Chennai", "Bengaluru", "Coimbatore", "Hyderabad"],
+    "homeTypes": ["2 BHK", "3 BHK", "4 BHK", "Villa"],
+    "propertyTypes": ["Apartments", "Flats", "Villas"]
+  },
+  "projectsByCity": {
+    "Chennai": [
+      { "name": "Casagrand Flagship", "location": "Pallikaranai", "types": ["2 BHK", "3 BHK"], "price": 68 },
+      { "name": "Casagrand Suncity", "location": "Kelambakkam", "types": ["2 BHK", "3 BHK", "4 BHK", "Villa"], "price": 74 },
+      { "name": "Casagrand Elysium", "location": "Manapakkam", "types": ["3 BHK"], "price": 112 }
+    ],
+    "Bengaluru": [
+      { "name": "Casagrand Hazen", "location": "Bannerghatta Road", "types": ["2 BHK", "3 BHK"], "price": 82 },
+      { "name": "Casagrand Zaiden", "location": "Talaghattapura", "types": ["2 BHK", "3 BHK"], "price": 76 },
+      { "name": "Casagrand Aquene", "location": "Kengeri", "types": ["3 BHK", "4 BHK", "Villa"], "price": 104 }
+    ],
+    "Coimbatore": [
+      { "name": "Casagrand Alpine", "location": "Saravanampatti", "types": ["2 BHK", "3 BHK"], "price": 52 },
+      { "name": "Casagrand Cosmos", "location": "Vadavalli", "types": ["3 BHK", "Villa"], "price": 71 },
+      { "name": "Casagrand Jubilant", "location": "Kalapatti", "types": ["2 BHK", "Villa"], "price": 64 }
+    ],
+    "Hyderabad": [
+      { "name": "Casagrand Evon", "location": "Kompally", "types": ["2 BHK", "3 BHK"], "price": 72 },
+      { "name": "Casagrand Olympus", "location": "Miyapur", "types": ["3 BHK", "4 BHK"], "price": 91 },
+      { "name": "Casagrand Aria", "location": "Tellapur", "types": ["3 BHK", "Villa"], "price": 118 }
+    ]
+  },
+  "priceTrend": [
+    { "month": "Jan" },
+    { "month": "Feb" },
+    { "month": "Mar" },
+    { "month": "Apr" },
+    { "month": "May" },
+    { "month": "Jun" },
+    { "month": "Jul" },
+    { "month": "Aug" },
+    { "month": "Sep" },
+    { "month": "Oct" },
+    { "month": "Nov" },
+    { "month": "Dec" }
+  ]
+}
