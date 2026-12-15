@@ -1,6 +1,6 @@
 # Casagrand Home Assistant
 
-A full-stack home-assistant demo built with React, Vite, Recharts, and a small Node.js API. Project cards and charts are loaded from backend mock data.
+A frontend-only home-assistant demo built with React, Vite, and Recharts. Project cards and charts are loaded from a static JSON file.
 
 For a detailed explanation of every source file and component stylesheet, see [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md).
 
@@ -26,7 +26,7 @@ Open a terminal in the `casagrand-chatbot` directory, then install the dependenc
 npm install
 ```
 
-Start the frontend and backend development servers together:
+Start the Vite development server:
 
 ```powershell
 npm run dev
@@ -40,7 +40,7 @@ http://localhost:5173/
 
 Open that address in a browser. The development server automatically refreshes the page when source files change.
 
-The mock API runs at `http://localhost:3001/api/demo-data`. Edit its data in `server/data/demo-data.json`.
+Edit the chatbot data in `public/backend/demo-data.json`. The frontend fetches this file directly; no Node backend server is required.
 
 ## Create a production build
 
@@ -54,7 +54,7 @@ The optimized website will be generated in the `dist` directory. The existing ho
 
 ## Preview the production build
 
-After building, run the Node server:
+After building, run the Vite preview server:
 
 ```powershell
 npm start
@@ -63,7 +63,7 @@ npm start
 Open the local URL printed by Vite, usually:
 
 ```text
-http://localhost:3001/
+http://localhost:4173/
 ```
 
 ## Available commands
@@ -71,23 +71,26 @@ http://localhost:3001/
 | Command | Purpose |
 | --- | --- |
 | `npm install` | Install project dependencies |
-| `npm run dev` | Start the React app and mock API |
-| `npm run dev:frontend` | Start only Vite (expects the API on port 3001) |
-| `npm run server` | Start the API and serve an existing build |
+| `npm run dev` | Start the React development server |
 | `npm run build` | Generate the production files in `dist` |
-| `npm start` | Serve the API and production build on port 3001 |
+| `npm start` | Preview the production build |
+| `npm run preview` | Preview the production build |
 
 ## Project structure
 
 ```text
 casagrand-chatbot/
 ├── src/
-│   ├── App.jsx          # React components and chatbot behavior
+│   ├── App.jsx          # Main chatbot state and orchestration
 │   ├── main.jsx         # React application entry point
 │   ├── styles.css       # Component stylesheet imports
 │   ├── components/
+│   │   ├── *.jsx        # Extracted UI components and charts
 │   │   └── styles/      # Component-specific CSS files
-│   └── data/            # Demo chart and project data
+│   ├── hooks/           # Static JSON loading hook
+│   └── utils/           # Chat and property helpers
+├── public/backend/
+│   └── demo-data.json   # Demo chart and project data
 ├── dist/                # Generated production website
 ├── index.html           # Vite HTML entry point
 ├── package.json         # Dependencies and npm commands
@@ -97,7 +100,8 @@ casagrand-chatbot/
 
 ## Editing the app
 
-- Edit the interface and chatbot logic in `src/App.jsx`.
+- Edit main chatbot behavior in `src/App.jsx` and extracted UI in `src/components`.
+- Edit project and chart data in `public/backend/demo-data.json`.
 - Edit component styling in `src/components/styles`. The `src/styles.css` file imports the component styles in cascade order.
 - Do not edit the generated files in `dist` directly because `npm run build` replaces them.
 - Run `npm run build` after making changes when you need updated deployment files.

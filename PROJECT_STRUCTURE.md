@@ -14,14 +14,17 @@ casagrand-chatbot/
 │   ├── index.html
 │   └── styles.css
 ├── node_modules/
-├── server/
-│   ├── data/
-│   │   └── demo-data.json
-│   ├── app.js
-│   ├── dev.js
-│   └── index.js
+├── public/
+│   └── backend/
+│       └── demo-data.json
 ├── src/
 │   ├── components/
+│   │   ├── Charts.jsx
+│   │   ├── ChatHeader.jsx
+│   │   ├── Composer.jsx
+│   │   ├── HistoryPanel.jsx
+│   │   ├── Icon.jsx
+│   │   ├── Message.jsx
 │   │   └── styles/
 │   │       ├── Base.css
 │   │       ├── Charts.css
@@ -33,8 +36,14 @@ casagrand-chatbot/
 │   │       ├── Messages.css
 │   │       └── Responsive.css
 │   ├── App.jsx
+│   ├── constants.js
+│   ├── hooks/
+│   │   └── useDemoData.js
 │   ├── main.jsx
-│   └── styles.css
+│   ├── styles.css
+│   └── utils/
+│       ├── chat.js
+│       └── property.js
 ├── .gitignore
 ├── index.html
 ├── package-lock.json
@@ -128,7 +137,7 @@ Visible elements include:
 - Six-month price movement visualization
 - Chart headings, legends, hover tooltips, and help text
 
-The visualization behavior is defined in `App.jsx`, and its datasets come from `server/data/demo-data.json` through the backend API. This CSS file controls their surrounding layout and visual appearance.
+The visualization behavior is defined in `src/components/Charts.jsx`, and its datasets come from `public/backend/demo-data.json`. This CSS file controls their surrounding layout and visual appearance.
 
 ### `Composer.css`
 
@@ -191,32 +200,31 @@ This is the React entry point. It finds the `<div id="root">` element in `index.
 
 ### `src/App.jsx`
 
-This contains the main chatbot interface and behavior, including:
+This is the main chatbot state and orchestration component, including:
 
 - Chat messages and automatic responses
 - Multiple conversation sessions
 - Browser local-storage history
 - New, clear, delete, expand, and minimize actions
-- Recharts price and availability visualizations
 - Quick-action buttons
 - Typing indicator and toast messages
 
-Although CSS is divided by component, the current React interface is still primarily organized in this one file.
+Presentation, charts, and reusable logic are split into `src/components`, `src/hooks`, and `src/utils` so this file stays focused.
 
-### `server/data/demo-data.json`
+### `public/backend/demo-data.json`
 
-Contains the demonstration project and trend data returned by the backend API.
+Contains the demonstration project and trend data fetched directly by the frontend.
 
 - Project details
 - Starting-price comparison values
 - Available home counts
 - Monthly price movement values
 
-Update this file when you want to change the sample properties or visualization values without changing the React component code. `server/app.js` exposes it at `/api/demo-data`.
+Update this file when you want to change the sample properties or visualization values without changing the React component code. Vite serves files from `public`, and includes this file in production builds.
 
-### `server/app.js`, `server/index.js`, and `server/dev.js`
+### Extracted React files
 
-`app.js` defines the mock-data API and serves the production frontend. `index.js` starts the production server, while `dev.js` starts the API and Vite together for local development.
+`components/` contains the visible interface pieces and Recharts charts. `hooks/useDemoData.js` loads the static JSON data. `utils/chat.js` contains conversation and storage helpers, while `utils/property.js` contains property filtering and formatting helpers.
 
 ## Vite and npm files
 
@@ -347,8 +355,9 @@ Use this guide when making changes:
 | Goal | File or folder |
 | --- | --- |
 | Change chatbot behavior or text | `src/App.jsx` |
-| Change demo project or price data | `server/data/demo-data.json` |
-| Change API or production server behavior | `server/app.js` |
+| Change demo project or price data | `public/backend/demo-data.json` |
+| Change charts or message rendering | `src/components/Charts.jsx` or `src/components/Message.jsx` |
+| Change data loading | `src/hooks/useDemoData.js` |
 | Change component appearance | `src/components/styles/` |
 | Change stylesheet import order | `src/styles.css` |
 | Change npm commands or dependencies | `package.json` |
